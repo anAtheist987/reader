@@ -252,7 +252,7 @@ footer a:hover { color: var(--accent); }
   <div class="wrap">
     <audio id="au" preload="metadata"></audio>
     <div class="player">
-      <button class="pp" id="pp" type="button" aria-label="播放 / 暂停"><span class="ic">\u25B6</span></button>
+      <button class="pp" id="pp" type="button" aria-label="播放 / 暂停"><span class="ic">&#9654;</span></button>
       <span class="time cur" id="tCur">0:00</span>
       <input id="seek" type="range" min="0" max="1000" value="0" step="1" aria-label="播放进度" />
       <span class="time" id="tTot">--:--</span>
@@ -597,7 +597,8 @@ function highlight(i, u) {
   var el = r.segs.children[i];
   if (el) el.classList.add("act");
   curIdx = i;
-  if (u) nowSeg.textContent = u.head;
+  var c = chOf(curCh);
+  if (u && u.head && (!c || u.head !== c.t)) nowSeg.textContent = u.head;
 }
 
 var lastTick = 0;
