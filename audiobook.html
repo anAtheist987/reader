@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<title>《314 K》有声版</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#1f1f21" />
+<meta name="description" content="《314 K》全本有声版：序章 + 44 章 + 附录二篇，23 小时 13 分，可按章收听、章内跳段。" />
+<meta name="robots" content="noindex, nofollow" />
+<style>
+/* 色系与正本一致（成稿/314K_深色.html）：灰黑底 + 橙黄 / 米黄 */
+:root {
+  --bg:      #1f1f21;
+  --panel:   #29272a;
+  --text:    #e0d1ad;
+  --accent:  #ebb575;
+  --dim:     #bcab88;
+  --dimmer:  #978a6e;
+  --rule:    #5a5040;
+  --serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", Cambria, "Times New Roman", "STSong", "SimSun", serif;
+  --sans: "Noto Sans SC", "Source Han Sans SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+html, body { background: var(--bg); margin: 0; padding: 0; }
+body {
+  color: var(--text);
+  font-family: var(--serif);
+  font-size: 16px;
+  line-height: 1.72;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+a { color: inherit; text-decoration: none; }
+.wrap { max-width: 44rem; margin: 0 auto; padding: 0 1.35rem; }
+
+/* ---------- 页首 ---------- */
+header.top { padding: 3.2rem 0 1.6rem 0; }
+.crumb {
+  font-family: var(--sans); font-size: .74rem; letter-spacing: .18em;
+  color: var(--dimmer); margin-bottom: 2.4rem;
+}
+.crumb a:hover { color: var(--accent); }
+.crumb .sep { opacity: .45; margin: 0 .55em; }
+.kicker {
+  display: block;
+  font-family: var(--sans); font-size: .76rem; letter-spacing: .42em;
+  color: var(--accent); opacity: .85; margin-bottom: .9rem;
+}
+h1 {
+  margin: 0; font-weight: 600; font-size: 1.9rem; line-height: 1.35;
+  letter-spacing: .1em; color: var(--accent);
+}
+.sub {
+  margin: .75rem 0 0 0; font-size: .86rem; letter-spacing: .04em;
+  color: var(--dim); font-family: var(--sans); line-height: 1.8;
+}
+.sub strong { color: var(--accent); font-weight: 600; }
+.rule { border: 0; border-top: 1px solid var(--rule); margin: 1.7rem 0 1.4rem 0; }
+
+/* ---------- 全本下载 ---------- */
+.dl { display: flex; flex-wrap: wrap; align-items: baseline; gap: .55rem 1.1rem; }
+.dl a.btn {
+  display: inline-block; border: 1px solid var(--accent); color: var(--accent);
+  font-family: var(--sans); font-size: .82rem; letter-spacing: .08em;
+  padding: .5rem 1.05rem; transition: background .15s, color .15s;
+}
+.dl a.btn:hover { background: var(--accent); color: var(--bg); }
+.dl .note { font-size: .78rem; color: var(--dimmer); font-family: var(--sans); letter-spacing: .03em; }
+
+/* ---------- 播放条 ---------- */
+.bar {
+  position: sticky; top: 0; z-index: 20;
+  background: var(--panel);
+  border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
+  margin: 1.9rem 0 0 0; padding: .7rem 0 .55rem 0;
+}
+#au { display: none; }
+.player { display: flex; align-items: center; gap: .7rem; }
+.pp {
+  flex: none; width: 2.05rem; height: 2.05rem; padding: 0; margin: 0;
+  display: flex; align-items: center; justify-content: center;
+  background: transparent; color: var(--accent); cursor: pointer;
+  border: 1px solid var(--accent); border-radius: 50%;
+  font-family: var(--sans); font-size: .66rem; line-height: 1;
+  transition: background .15s, color .15s;
+}
+.pp:hover { background: var(--accent); color: var(--bg); }
+.pp .ic { letter-spacing: .02em; }
+.time {
+  flex: none; font-family: var(--sans); font-size: .74rem; color: var(--dimmer);
+  font-variant-numeric: tabular-nums; min-width: 2.6em;
+}
+.time.cur { text-align: right; color: var(--dim); }
+#seek {
+  flex: 1 1 auto; -webkit-appearance: none; appearance: none;
+  height: 3px; border-radius: 2px; outline: none; cursor: pointer;
+  background: var(--rule); min-width: 4rem;
+}
+#seek::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none; width: 11px; height: 11px;
+  border-radius: 50%; background: var(--accent); border: 0;
+}
+#seek::-moz-range-thumb {
+  width: 11px; height: 11px; border: 0; border-radius: 50%; background: var(--accent);
+}
+#seek::-moz-range-track { height: 3px; background: var(--rule); }
+.now {
+  display: flex; align-items: baseline; gap: .7rem;
+  margin-top: .45rem; font-family: var(--sans); font-size: .78rem;
+  color: var(--dim); min-height: 1.3em;
+}
+.now .t1 {
+  color: var(--accent); flex: 0 1 auto; min-width: 0; max-width: 62%;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.now .t2 {
+  flex: 1 1 auto; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+  color: var(--dimmer);
+}
+.now .nav { flex: none; display: flex; gap: .85rem; }
+.now .nav button {
+  background: none; border: 0; padding: 0; margin: 0; cursor: pointer;
+  font-family: var(--sans); font-size: .78rem; color: var(--dimmer);
+}
+.now .nav button:hover { color: var(--accent); }
+.now .nav button:disabled { opacity: .35; cursor: default; }
+
+/* ---------- 章目录 ---------- */
+main { padding: 2.1rem 0 4.5rem 0; }
+.toc-head {
+  font-family: var(--sans); font-size: .74rem; letter-spacing: .3em;
+  color: var(--dimmer); margin: 0 0 1.1rem 0;
+}
+ol.chapters { list-style: none; margin: 0; padding: 0; }
+li.ch { border-bottom: 1px solid rgba(90, 80, 64, .45); }
+li.ch:first-child { border-top: 1px solid rgba(90, 80, 64, .45); }
+
+button.row {
+  display: flex; align-items: baseline; gap: .7rem; width: 100%;
+  background: none; border: 0; margin: 0;
+  padding: .72rem .1rem .72rem .6rem;
+  text-align: left; color: var(--text); cursor: pointer;
+  font-family: var(--serif); font-size: .95rem; line-height: 1.5;
+  border-left: 2px solid transparent;
+  transition: border-color .15s, color .15s;
+}
+button.row:hover { color: var(--accent); }
+button.row .no {
+  flex: none; min-width: 3em; font-family: var(--sans); font-size: .76rem;
+  letter-spacing: .08em; color: var(--dimmer); font-variant-numeric: tabular-nums;
+}
+button.row .t { flex: none; max-width: 70%; }
+button.row .lead {
+  flex: 1 1 auto; border-bottom: 1px dotted rgba(151, 138, 110, .55);
+  margin: 0 .2em; transform: translateY(-.3em); min-width: .8em;
+}
+button.row .dur {
+  flex: none; font-family: var(--sans); font-size: .76rem; color: var(--dimmer);
+  font-variant-numeric: tabular-nums; min-width: 3.2em; text-align: right;
+}
+button.row .caret {
+  flex: none; width: 1em; text-align: center; color: var(--dimmer);
+  font-size: .95rem; transition: transform .15s, color .15s; line-height: 1;
+}
+button.row .caret:hover { color: var(--accent); }
+button.row[aria-expanded="true"] .caret { transform: rotate(90deg); }
+li.ch.playing button.row { border-left-color: var(--accent); }
+li.ch.playing button.row .t,
+li.ch.playing button.row .no { color: var(--accent); }
+
+/* ---------- 章内段落 ---------- */
+.panel { display: none; padding: 0 0 1.05rem 0; }
+li.ch.open .panel { display: block; }
+.panel .ph {
+  display: flex; align-items: baseline; gap: .8rem; flex-wrap: wrap;
+  font-family: var(--sans); font-size: .74rem; color: var(--dimmer);
+  padding: .1rem 0 .6rem .65rem; letter-spacing: .03em;
+}
+.panel .ph a { color: var(--dimmer); border-bottom: 1px dotted var(--rule); }
+.panel .ph a:hover { color: var(--accent); }
+.seg {
+  display: flex; align-items: baseline; gap: .7rem;
+  padding: .28rem .55rem .28rem .65rem; cursor: pointer;
+  border-left: 2px solid transparent;
+  font-size: .875rem; line-height: 1.62; color: var(--dim);
+}
+.seg:hover { background: rgba(235, 181, 117, .055); color: var(--text); }
+.seg .st {
+  flex: none; width: 3.5em; font-family: var(--sans); font-size: .72rem;
+  color: var(--dimmer); font-variant-numeric: tabular-nums;
+}
+.seg .sh { flex: 1 1 auto; }
+.seg.k-title .sh { color: var(--text); }
+.seg.k-part .sh { color: var(--accent); letter-spacing: .16em; font-size: .84rem; }
+.seg.k-heading .sh { color: var(--text); font-weight: 600; }
+.seg.k-time .sh { color: var(--dim); font-family: var(--sans); font-size: .8rem; letter-spacing: .05em; }
+.seg.k-interp .sh { color: var(--dim); opacity: .82; }
+.seg.k-interp .sh::before { content: "\00B7"; margin-right: .45em; color: var(--dimmer); }
+.seg.act { background: rgba(235, 181, 117, .1); border-left-color: var(--accent); }
+.seg.act .sh, .seg.act .st { color: var(--accent); opacity: 1; }
+
+footer {
+  padding: 2.2rem 0 3.2rem 0; border-top: 1px solid var(--rule);
+  font-family: var(--sans); font-size: .74rem; color: var(--dimmer);
+  letter-spacing: .03em; line-height: 1.95;
+}
+footer a { border-bottom: 1px dotted var(--rule); }
+footer a:hover { color: var(--accent); }
+.err {
+  display: none; margin: .9rem 0 0 0; font-family: var(--sans); font-size: .78rem;
+  color: var(--accent);
+}
+
+@media (max-width: 640px) {
+  body { font-size: 15px; }
+  header.top { padding: 2.2rem 0 1rem 0; }
+  .crumb { margin-bottom: 1.7rem; }
+  h1 { font-size: 1.5rem; }
+  button.row { font-size: .9rem; gap: .5rem; padding-left: .5rem; }
+  button.row .t { max-width: 56%; }
+  button.row .no { min-width: 2.5em; font-size: .72rem; }
+  .seg { font-size: .82rem; gap: .5rem; }
+  .seg .st { width: 3.1em; }
+  .now { font-size: .74rem; gap: .35rem .5rem; flex-wrap: wrap; }
+  .now .t1 { max-width: 100%; flex: 1 1 100%; }
+  .now .t2 { flex: 1 1 auto; }
+  .dl .note { width: 100%; }
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="crumb">
+      <a href="./index.html">《314 K》</a><span class="sep">·</span><a href="./notes.html">注释</a><span class="sep">·</span><span>有声版</span>
+    </div>
+    <span class="kicker">全本朗读</span>
+    <h1>《314 K》有声版</h1>
+    <p class="sub">序章 + 四十四章 + 附录二篇，共 47 个单元 · 全长 <strong>23:13</strong> · 192 kbps mp3 / 96 kbps m4b</p>
+    <hr class="rule" />
+    <div class="dl">
+      <a class="btn" href="https://github.com/anAtheist987/reader/releases/download/audio-v1/314K.m4b">全本下载（m4b · 993 MB）</a>
+      <span class="note">含 47 个章节标记，Apple Books / VLC 可直接跳章；分章 mp3 见下方各章</span>
+    </div>
+  </div>
+</header>
+
+<div class="bar">
+  <div class="wrap">
+    <audio id="au" preload="metadata"></audio>
+    <div class="player">
+      <button class="pp" id="pp" type="button" aria-label="播放 / 暂停"><span class="ic">\u25B6</span></button>
+      <span class="time cur" id="tCur">0:00</span>
+      <input id="seek" type="range" min="0" max="1000" value="0" step="1" aria-label="播放进度" />
+      <span class="time" id="tTot">--:--</span>
+    </div>
+    <div class="now">
+      <span class="t1" id="nowNo">未开始</span>
+      <span class="t2" id="nowSeg">选一章开听，或点开章节跳段</span>
+      <span class="nav">
+        <button id="prev" type="button" disabled>上一章</button>
+        <button id="next" type="button" disabled>下一章</button>
+      </span>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <p class="toc-head">目录 · 点击播放，展开可跳段</p>
+    <ol class="chapters" id="list"></ol>
+    <p class="err" id="err">音频加载失败，请检查网络，或直接下载该章的 mp3。</p>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>《314 K》有声版 · 火山 SeedTTS 3.0 合成 · 三声部（叙述者 / 史官 / 同传）</div>
+    <div>共 47 条 mp3，合计约 1.87 GB；全本 m4b 带 47 个章节标记。</div>
+    <div>音频托管于 <a href="https://github.com/anAtheist987/reader/releases/tag/audio-v1">GitHub Release · audio-v1</a>　站内另见 <a href="./index.html">正本</a>、<a href="./notes.html">注释</a>。</div>
+  </div>
+</footer>
+
+<script>
+/* 章目录元数据由 build 时注入 */
+var CHAPTERS = [{n:"00",no:"序",t:"序章",d:929},{n:"01",no:"01",t:"第二百一十五次",d:973},{n:"02",no:"02",t:"圆桌",d:1060},{n:"03",no:"03",t:"装真空的人",d:1974},{n:"04",no:"04",t:"伏尔加河边的厨房",d:2317},{n:"05",no:"05",t:"氯锭",d:1351},{n:"06",no:"06",t:"公差",d:1769},{n:"07",no:"07",t:"远光灯",d:1435},{n:"08",no:"08",t:"机器不要了",d:1266},{n:"09",no:"09",t:"情态动词",d:978},{n:"10",no:"10",t:"最后两页",d:1748},{n:"11",no:"11",t:"流星",d:2526},{n:"12",no:"12",t:"暗航",d:1685},{n:"13",no:"13",t:"南翼",d:1938},{n:"14",no:"14",t:"第二附件",d:1553},{n:"15",no:"15",t:"晒过的被子",d:2026},{n:"16",no:"16",t:"近日点",d:846},{n:"17",no:"17",t:"四十秒",d:1172},{n:"18",no:"18",t:"伊兹密尔",d:2290},{n:"19",no:"19",t:"示踪剂",d:1155},{n:"20",no:"20",t:"里斯本",d:2476},{n:"21",no:"21",t:"铁棺材",d:1417},{n:"22",no:"22",t:"高炉",d:2174},{n:"23",no:"23",t:"椅子",d:1767},{n:"24",no:"24",t:"彩虹桥",d:2476},{n:"25",no:"25",t:"田埂",d:2385},{n:"26",no:"26",t:"两座奥林匹斯山",d:1721},{n:"27",no:"27",t:"验收单",d:1257},{n:"28",no:"28",t:"罗基隧道",d:1835},{n:"29",no:"29",t:"词表",d:748},{n:"30",no:"30",t:"我看过模型",d:1177},{n:"31",no:"31",t:"暗湖",d:1530},{n:"32",no:"32",t:"阿拉拉特",d:1283},{n:"33",no:"33",t:"七个小时",d:1845},{n:"34",no:"34",t:"未收的针",d:1648},{n:"35",no:"35",t:"防波堤",d:1528},{n:"36",no:"36",t:"剪线",d:1817},{n:"37",no:"37",t:"赤霄",d:1963},{n:"38",no:"38",t:"散开",d:1071},{n:"39",no:"39",t:"三点三秒",d:811},{n:"40",no:"40",t:"夜航",d:2490},{n:"41",no:"41",t:"什么门",d:1108},{n:"42",no:"42",t:"保温瓶",d:2057},{n:"43",no:"43",t:"海台",d:1370},{n:"44",no:"44",t:"清晨",d:1123},{n:"45",no:"附录一",t:"世界与时代背景",d:4098},{n:"46",no:"附录二",t:"全书解明：核心机关、时间线与留白",d:7339}];
+var BASE = "https://github.com/anAtheist987/reader/releases/download/audio-v1/";
+var srcOf = function (n) { return BASE + "314K_" + n + ".mp3"; };
+
+var audio = document.getElementById("au");
+var list = document.getElementById("list");
+var errBox = document.getElementById("err");
+var nowNo = document.getElementById("nowNo");
+var nowSeg = document.getElementById("nowSeg");
+var btnPrev = document.getElementById("prev");
+var btnNext = document.getElementById("next");
+var btnPP = document.getElementById("pp");
+var seek = document.getElementById("seek");
+var tCur = document.getElementById("tCur");
+var tTot = document.getElementById("tTot");
+var dragging = false;
+
+var toc = null;            // toc.json：{ "01": { dur, units: [...] }, ... }
+var curCh = null;          // 当前载入的章号
+var curUnits = null;       // 当前章的段落数组
+var curIdx = -1;           // 当前高亮段落下标
+var pendingSeek = null;    // 待应用的跳转位置（等 metadata）
+var pendingPlay = false;
+
+function fmt(s) {
+  s = Math.max(0, Math.round(s));
+  var h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), sec = s % 60;
+  var mm = (h ? (m < 10 ? "0" : "") + m : "" + m);
+  var ss = (sec < 10 ? "0" : "") + sec;
+  return h ? h + ":" + mm + ":" + ss : mm + ":" + ss;
+}
+function chOf(n) {
+  for (var i = 0; i < CHAPTERS.length; i++) if (CHAPTERS[i].n === n) return CHAPTERS[i];
+  return null;
+}
+function indexOfCh(n) {
+  for (var i = 0; i < CHAPTERS.length; i++) if (CHAPTERS[i].n === n) return i;
+  return -1;
+}
+function esc(s) {
+  return String(s).replace(/[&<>"]/g, function (c) {
+    return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
+  });
+}
+
+/* ---------- 目录骨架 ---------- */
+var rows = {};
+CHAPTERS.forEach(function (c, ci) {
+  var li = document.createElement("li");
+  li.className = "ch";
+  li.dataset.n = c.n;
+
+  var btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "row";
+  btn.setAttribute("aria-expanded", "false");
+  btn.innerHTML =
+    '<span class="no">' + esc(c.no) + '</span>' +
+    '<span class="t">' + esc(c.t) + '</span>' +
+    '<span class="lead"></span>' +
+    '<span class="dur">' + fmt(c.d) + '</span>' +
+    '<span class="caret" role="button" tabindex="-1" title="展开 / 收起">\u203A</span>';
+
+  var panel = document.createElement("div");
+  panel.className = "panel";
+  panel.innerHTML =
+    '<div class="ph"><span>本章 ' + fmt(c.d) + ' · 点段落跳至该处</span>' +
+    '<a href="' + srcOf(c.n) + '" target="_blank" rel="noopener">下载本章 mp3</a></div>' +
+    '<div class="segs"></div>';
+
+  li.appendChild(btn);
+  li.appendChild(panel);
+  list.appendChild(li);
+
+  rows[c.n] = { li: li, btn: btn, panel: panel, segs: panel.querySelector(".segs"), rendered: false };
+
+  /* 点箭头：只折叠，不切歌 */
+  btn.querySelector(".caret").addEventListener("click", function (ev) {
+    ev.stopPropagation();
+    if (li.classList.contains("open")) collapse(c.n); else expand(c.n);
+  });
+
+  /* 点整行：切到该章并播放 */
+  btn.addEventListener("click", function () {
+    collapseOthers(c.n);
+    expand(c.n);
+    if (curCh === c.n && !audio.paused) {
+      audio.pause();
+    } else if (curCh === c.n) {
+      audio.play().catch(function () {});
+    } else {
+      playChapter(c.n, 0);
+    }
+  });
+});
+
+function expand(n) {
+  var r = rows[n];
+  if (!r) return;
+  r.li.classList.add("open");
+  r.btn.setAttribute("aria-expanded", "true");
+  if (!r.rendered && toc) renderUnits(n);
+}
+function collapse(n) {
+  var r = rows[n];
+  if (!r) return;
+  r.li.classList.remove("open");
+  r.btn.setAttribute("aria-expanded", "false");
+}
+function collapseOthers(n) {
+  CHAPTERS.forEach(function (c) { if (c.n !== n) collapse(c.n); });
+}
+
+/* ---------- 段落渲染（按需，4845 条全展开会卡） ---------- */
+function renderUnits(n) {
+  var r = rows[n];
+  if (!toc || !toc[n] || !r) return;
+  var units = toc[n].units;
+  var frag = document.createDocumentFragment();
+  for (var i = 0; i < units.length; i++) {
+    var u = units[i];
+    var d = document.createElement("div");
+    d.className = "seg k-" + (u.kind || "para");
+    d.dataset.i = i;
+    d.dataset.t = u.t;
+    d.innerHTML = '<span class="st">' + fmt(u.t) + '</span><span class="sh">' + esc(u.head) + '</span>';
+    frag.appendChild(d);
+  }
+  r.segs.innerHTML = "";
+  r.segs.appendChild(frag);
+  r.rendered = true;
+
+  r.segs.addEventListener("click", function (ev) {
+    var el = ev.target.closest ? ev.target.closest(".seg") : null;
+    if (!el) return;
+    var i = parseInt(el.dataset.i, 10);
+    jumpTo(n, i);
+  });
+}
+
+/* ---------- 播放控制 ---------- */
+function clearHighlight() {
+  var old = document.querySelector(".seg.act");
+  if (old) old.classList.remove("act");
+  var ol = document.querySelector("li.ch.playing");
+  if (ol) ol.classList.remove("playing");
+  curIdx = -1;
+}
+
+function playChapter(n, seek, autoplay) {
+  var c = chOf(n);
+  if (!c) return;
+  if (autoplay === undefined) autoplay = true;
+  clearHighlight();
+  collapseOthers(n);
+  expand(n);
+
+  if (curCh !== n) {
+    curCh = n;
+    curUnits = (toc && toc[n]) ? toc[n].units : null;
+    pendingSeek = (typeof seek === "number") ? seek : 0;
+    pendingPlay = !!autoplay;
+    audio.src = srcOf(n);
+    audio.load();
+    tTot.textContent = fmt(c.d);
+    tCur.textContent = fmt(pendingSeek);
+    seek.value = String(Math.round((pendingSeek / c.d) * 1000) || 0);
+    setPP(false);
+  } else {
+    if (typeof seek === "number") {
+      audio.currentTime = seek;
+      pendingSeek = null;
+    }
+    if (autoplay) audio.play().catch(function () {});
+  }
+
+  rows[n].li.classList.add("playing");
+  nowNo.textContent = c.no + " · " + c.t;
+  nowSeg.textContent = "第 " + fmt(pendingSeek || 0) + " 起";
+  setNav();
+  syncURL(n, typeof seek === "number" ? seek : 0);
+  clearErr();
+}
+
+function jumpTo(n, i) {
+  if (!toc || !toc[n]) return;
+  var u = toc[n].units[i];
+  if (!u) return;
+  if (curCh !== n) {
+    playChapter(n, u.t, true);
+    return;
+  }
+  audio.currentTime = u.t;
+  pendingSeek = null;
+  audio.play().catch(function () {});
+  highlight(i, u);
+  syncURL(n, u.t);
+}
+
+function setNav() {
+  var i = indexOfCh(curCh);
+  btnPrev.disabled = i <= 0;
+  btnNext.disabled = i < 0 || i >= CHAPTERS.length - 1;
+}
+btnPrev.addEventListener("click", function () {
+  var i = indexOfCh(curCh);
+  if (i > 0) playChapter(CHAPTERS[i - 1].n, 0, true);
+});
+btnNext.addEventListener("click", function () {
+  var i = indexOfCh(curCh);
+  if (i >= 0 && i < CHAPTERS.length - 1) playChapter(CHAPTERS[i + 1].n, 0, true);
+});
+
+audio.addEventListener("loadedmetadata", function () {
+  if (pendingSeek != null) {
+    try { audio.currentTime = pendingSeek; } catch (e) {}
+    pendingSeek = null;
+  }
+  if (isFinite(audio.duration)) tTot.textContent = fmt(audio.duration);
+  paintSeek();
+  /* 深链落点：先把当前段标出来 */
+  if (curUnits && curUnits.length) {
+    var i = findUnit(audio.currentTime);
+    if (i >= 0) highlight(i, curUnits[i]);
+  }
+  if (pendingPlay) { pendingPlay = false; audio.play().catch(function () {}); }
+});
+
+/* ---------- 播放条 ---------- */
+function paintSeek() {
+  var d = audio.duration;
+  var p = (d && isFinite(d)) ? audio.currentTime / d : 0;
+  p = Math.max(0, Math.min(1, p));
+  if (!dragging) seek.value = String(Math.round(p * 1000));
+  seek.style.background =
+    "linear-gradient(to right, #ebb575 " + (p * 100).toFixed(2) + "%, #5a5040 " + (p * 100).toFixed(2) + "%)";
+  tCur.textContent = fmt(audio.currentTime || 0);
+}
+
+function setPP(playing) {
+  btnPP.querySelector(".ic").textContent = playing ? "\u275A\u275A" : "\u25B6";
+  btnPP.setAttribute("aria-label", playing ? "暂停" : "播放");
+}
+
+btnPP.addEventListener("click", function () {
+  if (!curCh) { playChapter(CHAPTERS[0].n, 0, true); return; }
+  if (audio.paused) audio.play().catch(function () {}); else audio.pause();
+});
+
+audio.addEventListener("play", function () { setPP(true); });
+audio.addEventListener("pause", function () { setPP(false); });
+audio.addEventListener("seeked", function () {
+  if (curUnits && curUnits.length) {
+    var i = findUnit(audio.currentTime);
+    if (i >= 0) highlight(i, curUnits[i]);
+  }
+  paintSeek();
+});
+
+audio.addEventListener("durationchange", function () {
+  if (isFinite(audio.duration)) tTot.textContent = fmt(audio.duration);
+});
+
+seek.addEventListener("input", function () {
+  dragging = true;
+  var d = audio.duration;
+  if (d && isFinite(d)) {
+    var t = d * (parseInt(seek.value, 10) / 1000);
+    audio.currentTime = t;
+    tCur.textContent = fmt(t);
+    var p = t / d;
+    seek.style.background =
+      "linear-gradient(to right, #ebb575 " + (p * 100).toFixed(2) + "%, #5a5040 " + (p * 100).toFixed(2) + "%)";
+  }
+});
+seek.addEventListener("change", function () { dragging = false; paintSeek(); });
+
+audio.addEventListener("ended", function () {
+  var i = indexOfCh(curCh);
+  if (i >= 0 && i < CHAPTERS.length - 1) playChapter(CHAPTERS[i + 1].n, 0, true);
+});
+
+audio.addEventListener("error", function () { errBox.style.display = "block"; });
+function clearErr() { errBox.style.display = "none"; }
+
+/* ---------- 高亮 ---------- */
+function findUnit(t) {
+  if (!curUnits || !curUnits.length) return -1;
+  var lo = 0, hi = curUnits.length - 1;
+  while (lo <= hi) {
+    var mid = (lo + hi) >> 1;
+    var u = curUnits[mid];
+    if (t < u.t) hi = mid - 1;
+    else if (t >= u.t + u.dur) lo = mid + 1;
+    else return mid;
+  }
+  /* 落在段间停顿里：取起始时间最近且在 t 之前的那条 */
+  var j = Math.min(curUnits.length - 1, Math.max(0, hi));
+  while (j + 1 < curUnits.length && curUnits[j + 1].t <= t) j++;
+  return j;
+}
+
+function highlight(i, u) {
+  if (i === curIdx) return;
+  var r = rows[curCh];
+  if (!r) return;
+  var prev = r.segs.querySelector(".seg.act");
+  if (prev) prev.classList.remove("act");
+  var el = r.segs.children[i];
+  if (el) el.classList.add("act");
+  curIdx = i;
+  if (u) nowSeg.textContent = u.head;
+}
+
+var lastTick = 0;
+audio.addEventListener("timeupdate", function () {
+  if (!curUnits || !curUnits.length) return;
+  var now = Date.now();
+  if (now - lastTick < 180 && !audio.paused) return;
+  lastTick = now;
+  var i = findUnit(audio.currentTime);
+  if (i < 0) return;
+  highlight(i, curUnits[i]);
+  paintSeek();
+});
+
+/* ---------- 深链 ?ch=01&t=128 ---------- */
+function syncURL(n, t) {
+  try { history.replaceState(null, "", location.pathname + "?ch=" + n + "&t=" + Math.max(0, Math.floor(t))); } catch (e) {}
+}
+
+function init() {
+  var q = new URLSearchParams(location.search);
+  var ch = q.get("ch");
+  var t = parseFloat(q.get("t") || "0");
+  if (ch && chOf(ch)) {
+    /* 直接把位置摆好；自动播放常被浏览器拦，交给人按播放 */
+    playChapter(ch, isNaN(t) ? 0 : t, false);
+    /* 深链把该章滚到视野内 */
+    setTimeout(function () {
+      var r = rows[ch];
+      if (r) window.scrollTo(0, Math.max(0, r.li.getBoundingClientRect().top + window.scrollY - 96));
+    }, 350);
+  } else {
+    expand(CHAPTERS[0].n);
+  }
+
+  fetch("toc.json", { cache: "force-cache" })
+    .then(function (r) { return r.json(); })
+    .then(function (j) {
+      toc = j;
+      if (curCh && toc[curCh]) { curUnits = toc[curCh].units; expand(curCh); }
+      Object.keys(rows).forEach(function (n) {
+        if (rows[n].li.classList.contains("open") && !rows[n].rendered) renderUnits(n);
+      });
+      /* toc 比 metadata 晚到时补一次高亮 */
+      if (curCh && curUnits && curUnits.length) {
+        var at = audio.readyState >= 1 ? audio.currentTime : (pendingSeek != null ? pendingSeek : 0);
+        var i = findUnit(at);
+        if (i >= 0) highlight(i, curUnits[i]);
+      }
+    })
+    .catch(function () {
+      errBox.textContent = "章节目录 toc.json 加载失败，章内跳段不可用；分章播放不受影响。";
+      errBox.style.display = "block";
+    });
+}
+init();
+</script>
+</body>
+</html>
