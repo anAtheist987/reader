@@ -330,6 +330,10 @@ function esc(s) {
     return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
   });
 }
+/* 段首 18 字里带出来的 Markdown 记号（**加粗**、`代码`、_斜体_）当噪声去掉 */
+function cleanHead(s) {
+  return String(s).replace(/[*_`]/g, "").replace(/\s+/g, " ").trim();
+}
 
 /* ---------- 目录骨架 ---------- */
 var rows = {};
@@ -411,7 +415,7 @@ function renderUnits(n) {
     d.className = "seg k-" + (u.kind || "para");
     d.dataset.i = i;
     d.dataset.t = u.t;
-    d.innerHTML = '<span class="st">' + fmt(u.t) + '</span><span class="sh">' + esc(u.head) + '</span>';
+    d.innerHTML = '<span class="st">' + fmt(u.t) + '</span><span class="sh">' + esc(cleanHead(u.head)) + '</span>';
     frag.appendChild(d);
   }
   r.segs.innerHTML = "";
@@ -598,7 +602,7 @@ function highlight(i, u) {
   if (el) el.classList.add("act");
   curIdx = i;
   var c = chOf(curCh);
-  if (u && u.head && (!c || u.head !== c.t)) nowSeg.textContent = u.head;
+  if (u && u.head && (!c || cleanHead(u.head) !== c.t)) nowSeg.textContent = cleanHead(u.head);
 }
 
 var lastTick = 0;
